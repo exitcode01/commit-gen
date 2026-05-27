@@ -1,0 +1,5 @@
+{
+  "api_key": "sk-or-...",
+  "model": "qwen/qwen3-30b-a3b:free",
+  "max_diff_chars": 8000
+}

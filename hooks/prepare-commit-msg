@@ -1,0 +1,14 @@
+#!/bin/bash
+# Template — install.sh rewrites COMMITGEN_DIR at install time
+COMMIT_SOURCE=$2
+
+# Skip amend, merge, squash, and -m flag commits
+[ -n "$COMMIT_SOURCE" ] && exit 0
+
+# No staged changes — nothing to do
+git diff --cached --quiet && exit 0
+
+COMMITGEN_DIR="__COMMITGEN_DIR__"
+
+cd "$COMMITGEN_DIR" && python3 -m commitgen "$1" 2>&1 | grep -v "^\[commit-gen\]" >&2
+exit 0
